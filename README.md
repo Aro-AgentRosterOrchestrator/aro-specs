@@ -13,6 +13,7 @@ adapter.
 
 ## Current documents
 
+- [Aro current-direction note](docs/current-direction.md)
 - [POC plan and phase gates](docs/poc-plan.md)
 - [Architecture and ownership boundaries](docs/architecture.md)
 - [Copilot SDK integration spike](docs/copilot-integration-spike.md)
