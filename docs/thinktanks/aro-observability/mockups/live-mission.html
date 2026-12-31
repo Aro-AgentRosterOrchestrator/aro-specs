@@ -1,0 +1,817 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Aro Live Mission Mockup</title>
+  <style>
+    :root {
+      color-scheme: dark;
+      --bg: #0b0f14;
+      --panel: #121821;
+      --panel-2: #171e28;
+      --line: #2a3442;
+      --text: #eef3f8;
+      --muted: #9aa9b8;
+      --cyan: #66d9e8;
+      --cyan-dim: #173f49;
+      --green: #6ed39a;
+      --yellow: #f2c66d;
+      --red: #ff8a8a;
+      --violet: #b89cff;
+      --radius: 14px;
+      font-family: Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont,
+        "Segoe UI", sans-serif;
+    }
+
+    * { box-sizing: border-box; }
+
+    body {
+      margin: 0;
+      min-width: 320px;
+      min-height: 100vh;
+      color: var(--text);
+      background: var(--bg);
+    }
+
+    button {
+      font: inherit;
+    }
+
+    button:focus-visible,
+    summary:focus-visible {
+      outline: 2px solid var(--cyan);
+      outline-offset: 2px;
+    }
+
+    .shell {
+      width: min(1180px, 100%);
+      margin: 0 auto;
+      padding: 22px;
+    }
+
+    .topbar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      margin-bottom: 18px;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .mark {
+      display: grid;
+      place-items: center;
+      width: 40px;
+      height: 40px;
+      border: 1px solid #4b6472;
+      border-radius: 11px;
+      color: var(--cyan);
+      background: #101920;
+      box-shadow: inset 0 0 0 1px rgb(102 217 232 / 8%);
+      font-size: 20px;
+      font-weight: 800;
+    }
+
+    .brand h1 {
+      margin: 0;
+      font-size: 17px;
+      letter-spacing: 0.02em;
+    }
+
+    .brand p {
+      margin: 2px 0 0;
+      color: var(--muted);
+      font-size: 12px;
+    }
+
+    .status-pill,
+    .tag {
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      border: 1px solid var(--line);
+      border-radius: 999px;
+      padding: 6px 10px;
+      color: var(--muted);
+      background: #0f151d;
+      font-size: 12px;
+      white-space: nowrap;
+    }
+
+    .dot {
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+      background: var(--green);
+      box-shadow: 0 0 0 3px rgb(110 211 154 / 10%);
+    }
+
+    .mission {
+      overflow: hidden;
+      border: 1px solid var(--line);
+      border-radius: 18px;
+      background: var(--panel);
+      box-shadow: 0 18px 55px rgb(0 0 0 / 24%);
+    }
+
+    .mission-head {
+      display: grid;
+      grid-template-columns: 1fr auto;
+      gap: 20px;
+      align-items: start;
+      padding: 22px;
+      border-bottom: 1px solid var(--line);
+      background: #111821;
+    }
+
+    .eyebrow {
+      margin: 0 0 8px;
+      color: var(--cyan);
+      font-size: 11px;
+      font-weight: 800;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+    }
+
+    .mission h2 {
+      max-width: 720px;
+      margin: 0;
+      font-size: clamp(20px, 3vw, 28px);
+      line-height: 1.25;
+    }
+
+    .mission-copy {
+      max-width: 780px;
+      margin: 10px 0 0;
+      color: var(--muted);
+      font-size: 14px;
+      line-height: 1.55;
+    }
+
+    .mission-actions {
+      display: flex;
+      gap: 8px;
+    }
+
+    .button {
+      border: 1px solid var(--line);
+      border-radius: 9px;
+      padding: 9px 12px;
+      color: var(--text);
+      background: #18212c;
+      cursor: pointer;
+    }
+
+    .button:hover {
+      border-color: #466071;
+      background: #1c2834;
+    }
+
+    .button.primary {
+      border-color: #3f8794;
+      color: #dffbff;
+      background: #17343c;
+    }
+
+    .tabs {
+      display: flex;
+      gap: 3px;
+      padding: 0 22px;
+      border-bottom: 1px solid var(--line);
+      background: #0f151d;
+    }
+
+    .tab {
+      position: relative;
+      border: 0;
+      padding: 14px 13px;
+      color: var(--muted);
+      background: transparent;
+      cursor: pointer;
+    }
+
+    .tab[aria-selected="true"] {
+      color: var(--text);
+    }
+
+    .tab[aria-selected="true"]::after {
+      position: absolute;
+      right: 12px;
+      bottom: 0;
+      left: 12px;
+      height: 2px;
+      background: var(--cyan);
+      content: "";
+    }
+
+    .content {
+      padding: 22px;
+    }
+
+    [hidden] {
+      display: none !important;
+    }
+
+    .metrics {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 10px;
+      margin-bottom: 16px;
+    }
+
+    .metric {
+      min-width: 0;
+      border: 1px solid var(--line);
+      border-radius: var(--radius);
+      padding: 14px;
+      background: #111821;
+    }
+
+    .metric-label {
+      margin-bottom: 8px;
+      color: var(--muted);
+      font-size: 11px;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+    }
+
+    .metric-value {
+      overflow: hidden;
+      font-size: 16px;
+      font-weight: 700;
+      text-overflow: ellipsis;
+      white-space: nowrap;
+    }
+
+    .metric-note {
+      margin-top: 5px;
+      color: var(--muted);
+      font-size: 11px;
+    }
+
+    .grid {
+      display: grid;
+      grid-template-columns: minmax(0, 1.3fr) minmax(280px, 0.7fr);
+      gap: 16px;
+    }
+
+    .card {
+      border: 1px solid var(--line);
+      border-radius: var(--radius);
+      background: #111821;
+    }
+
+    .card-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      padding: 15px 16px;
+      border-bottom: 1px solid var(--line);
+    }
+
+    .card-head h3 {
+      margin: 0;
+      font-size: 14px;
+    }
+
+    .card-body {
+      padding: 16px;
+    }
+
+    .stages {
+      display: grid;
+      grid-template-columns: repeat(6, minmax(76px, 1fr));
+      gap: 6px;
+    }
+
+    .stage {
+      min-width: 0;
+    }
+
+    .stage-line {
+      height: 4px;
+      margin-bottom: 10px;
+      border-radius: 999px;
+      background: #283240;
+    }
+
+    .stage.complete .stage-line { background: var(--green); }
+    .stage.active .stage-line { background: var(--cyan); }
+    .stage.waiting .stage-line { background: #364252; }
+
+    .stage-name {
+      overflow: hidden;
+      font-size: 12px;
+      font-weight: 700;
+      text-overflow: ellipsis;
+      white-space: nowrap;
+    }
+
+    .stage-note {
+      margin-top: 4px;
+      color: var(--muted);
+      font-size: 10px;
+    }
+
+    .agent {
+      display: grid;
+      grid-template-columns: auto 1fr auto;
+      gap: 12px;
+      align-items: center;
+      padding: 12px;
+      border: 1px solid var(--line);
+      border-radius: 12px;
+      background: var(--panel-2);
+    }
+
+    .avatar {
+      display: grid;
+      place-items: center;
+      width: 42px;
+      height: 42px;
+      border: 1px solid #3e5361;
+      border-radius: 50%;
+      color: var(--cyan);
+      background: #10222a;
+      font-size: 13px;
+      font-weight: 800;
+    }
+
+    .agent strong {
+      display: block;
+      font-size: 14px;
+    }
+
+    .agent span {
+      display: block;
+      margin-top: 3px;
+      color: var(--muted);
+      font-size: 11px;
+    }
+
+    .signal {
+      color: var(--green);
+      font-size: 11px;
+      font-weight: 700;
+    }
+
+    .reason {
+      margin: 14px 0 0;
+      padding: 12px;
+      border-left: 3px solid var(--cyan);
+      border-radius: 0 9px 9px 0;
+      color: #cbd8e4;
+      background: #111e26;
+      font-size: 12px;
+      line-height: 1.55;
+    }
+
+    .quality {
+      display: grid;
+      gap: 11px;
+    }
+
+    .quality-row {
+      display: grid;
+      grid-template-columns: 120px 1fr 28px;
+      gap: 10px;
+      align-items: center;
+      font-size: 12px;
+    }
+
+    .bar {
+      height: 7px;
+      overflow: hidden;
+      border-radius: 999px;
+      background: #293341;
+    }
+
+    .bar i {
+      display: block;
+      height: 100%;
+      border-radius: inherit;
+      background: var(--cyan);
+    }
+
+    .verdict {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-top: 16px;
+      padding-top: 14px;
+      border-top: 1px solid var(--line);
+      font-size: 12px;
+    }
+
+    .verdict strong {
+      color: var(--green);
+    }
+
+    .timeline {
+      display: grid;
+      gap: 0;
+    }
+
+    .event {
+      position: relative;
+      display: grid;
+      grid-template-columns: 62px 18px 1fr;
+      gap: 10px;
+      min-height: 58px;
+    }
+
+    .event-time {
+      color: var(--muted);
+      font-size: 11px;
+    }
+
+    .event-rail {
+      position: relative;
+    }
+
+    .event-rail::after {
+      position: absolute;
+      top: 12px;
+      bottom: -1px;
+      left: 5px;
+      width: 1px;
+      background: var(--line);
+      content: "";
+    }
+
+    .event:last-child .event-rail::after {
+      display: none;
+    }
+
+    .event-dot {
+      position: relative;
+      z-index: 1;
+      width: 11px;
+      height: 11px;
+      border: 2px solid var(--bg);
+      border-radius: 50%;
+      background: var(--cyan);
+    }
+
+    .event-title {
+      margin: 0;
+      font-size: 13px;
+    }
+
+    .event-copy {
+      margin: 4px 0 0;
+      color: var(--muted);
+      font-size: 11px;
+      line-height: 1.45;
+    }
+
+    details {
+      border: 1px solid var(--line);
+      border-radius: 10px;
+      background: #111821;
+    }
+
+    details + details {
+      margin-top: 10px;
+    }
+
+    summary {
+      padding: 12px 14px;
+      cursor: pointer;
+      font-size: 13px;
+      font-weight: 700;
+    }
+
+    .detail-body {
+      padding: 0 14px 14px;
+      color: var(--muted);
+      font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+      font-size: 11px;
+      line-height: 1.65;
+    }
+
+    .footer {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      margin-top: 16px;
+      padding: 13px 16px;
+      border: 1px solid var(--line);
+      border-radius: 12px;
+      color: var(--muted);
+      background: #0f151d;
+      font-size: 12px;
+    }
+
+    .footer strong {
+      color: var(--text);
+    }
+
+    @media (max-width: 820px) {
+      .shell { padding: 14px; }
+      .mission-head { grid-template-columns: 1fr; }
+      .mission-actions { justify-content: flex-start; }
+      .metrics { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+      .grid { grid-template-columns: 1fr; }
+      .stages { overflow-x: auto; padding-bottom: 5px; }
+    }
+
+    @media (max-width: 500px) {
+      .topbar { align-items: flex-start; }
+      .status-pill { display: none; }
+      .metrics { grid-template-columns: 1fr; }
+      .tabs { overflow-x: auto; padding: 0 8px; }
+      .content { padding: 14px; }
+      .mission-head { padding: 18px 14px; }
+      .quality-row { grid-template-columns: 105px 1fr 24px; }
+      .footer { align-items: flex-start; flex-direction: column; }
+    }
+  </style>
+</head>
+<body>
+  <main class="shell">
+    <header class="topbar">
+      <div class="brand">
+        <div class="mark" aria-hidden="true">A</div>
+        <div>
+          <h1>Aro Mission Control</h1>
+          <p>Governed agent routing</p>
+        </div>
+      </div>
+      <div class="status-pill"><span class="dot"></span>Roster online · 24 agents</div>
+    </header>
+
+    <section class="mission" aria-labelledby="mission-title">
+      <header class="mission-head">
+        <div>
+          <p class="eyebrow">Live mission · Security</p>
+          <h2 id="mission-title">Review the authentication migration before implementation</h2>
+          <p class="mission-copy">Team assembled. Aro is coordinating the specialist, plan preflight, and quality evidence.</p>
+        </div>
+        <div class="mission-actions">
+          <button class="button" id="pauseButton" type="button">Pause</button>
+          <button class="button primary" type="button" data-tab-target="timeline">View details</button>
+        </div>
+      </header>
+
+      <nav class="tabs" role="tablist" aria-label="Mission views">
+        <button class="tab" role="tab" aria-selected="true" aria-controls="overview" id="tab-overview" data-tab="overview">Overview</button>
+        <button class="tab" role="tab" aria-selected="false" aria-controls="timeline" id="tab-timeline" data-tab="timeline">Timeline</button>
+        <button class="tab" role="tab" aria-selected="false" aria-controls="diagnostics" id="tab-diagnostics" data-tab="diagnostics">Diagnostics</button>
+      </nav>
+
+      <div class="content">
+        <section role="tabpanel" aria-labelledby="tab-overview" id="overview">
+          <div class="metrics">
+            <div class="metric">
+              <div class="metric-label">Selected agent</div>
+              <div class="metric-value">Security Reviewer</div>
+              <div class="metric-note">Reader · exact domain match</div>
+            </div>
+            <div class="metric">
+              <div class="metric-label">Model</div>
+              <div class="metric-value">Model A</div>
+              <div class="metric-note">Requested and resolved</div>
+            </div>
+            <div class="metric">
+              <div class="metric-label">Elapsed</div>
+              <div class="metric-value">42s</div>
+              <div class="metric-note">Within expected range</div>
+            </div>
+            <div class="metric">
+              <div class="metric-label">Estimated cost</div>
+              <div class="metric-value">$0.08</div>
+              <div class="metric-note">Read-only mission</div>
+            </div>
+          </div>
+
+          <div class="grid">
+            <div class="card">
+              <div class="card-head">
+                <h3>Mission progress</h3>
+                <span class="tag">Task 2 of 3</span>
+              </div>
+              <div class="card-body">
+                <div class="stages" aria-label="Mission stages">
+                  <div class="stage complete">
+                    <div class="stage-line"></div>
+                    <div class="stage-name">Prepare</div>
+                    <div class="stage-note">4s</div>
+                  </div>
+                  <div class="stage complete">
+                    <div class="stage-line"></div>
+                    <div class="stage-name">Route</div>
+                    <div class="stage-note">3s</div>
+                  </div>
+                  <div class="stage complete">
+                    <div class="stage-line"></div>
+                    <div class="stage-name">Plan</div>
+                    <div class="stage-note">10s</div>
+                  </div>
+                  <div class="stage complete">
+                    <div class="stage-line"></div>
+                    <div class="stage-name">Preflight</div>
+                    <div class="stage-note">7s</div>
+                  </div>
+                  <div class="stage active">
+                    <div class="stage-line"></div>
+                    <div class="stage-name">Review</div>
+                    <div class="stage-note">running</div>
+                  </div>
+                  <div class="stage waiting">
+                    <div class="stage-line"></div>
+                    <div class="stage-name">Quality</div>
+                    <div class="stage-note">next</div>
+                  </div>
+                </div>
+
+                <div style="height: 18px"></div>
+
+                <div class="agent">
+                  <div class="avatar" aria-hidden="true">SR</div>
+                  <div>
+                    <strong>Security Reviewer</strong>
+                    <span>Security · Reader · threat-modeling skill</span>
+                  </div>
+                  <div class="signal">Active</div>
+                </div>
+
+                <p class="reason">
+                  Best eligible route: exact Security domain, required threat-modeling
+                  skill verified, reader permission matches the task, and no fallback
+                  is needed.
+                </p>
+              </div>
+            </div>
+
+            <aside class="card">
+              <div class="card-head">
+                <h3>Evidence</h3>
+                <span class="tag">No action needed</span>
+              </div>
+              <div class="card-body quality">
+                <div class="quality-row">
+                  <span>Preflight</span>
+                  <span class="bar"><i style="width: 100%"></i></span>
+                  <strong>✓</strong>
+                </div>
+                <div class="quality-row">
+                  <span>Permissions</span>
+                  <span class="bar"><i style="width: 100%"></i></span>
+                  <strong>✓</strong>
+                </div>
+                <div class="quality-row">
+                  <span>Skill integrity</span>
+                  <span class="bar"><i style="width: 100%"></i></span>
+                  <strong>✓</strong>
+                </div>
+                <div class="quality-row">
+                  <span>Execution</span>
+                  <span class="bar"><i style="width: 38%"></i></span>
+                  <strong>…</strong>
+                </div>
+                <div class="quality-row">
+                  <span>Quality</span>
+                  <span class="bar"><i style="width: 0"></i></span>
+                  <strong>—</strong>
+                </div>
+                <div class="verdict">
+                  <span>Current evidence</span>
+                  <strong>Copilot-reported · running</strong>
+                </div>
+              </div>
+            </aside>
+          </div>
+        </section>
+
+        <section role="tabpanel" aria-labelledby="tab-timeline" id="timeline" hidden>
+          <div class="card">
+            <div class="card-head">
+              <h3>Mission timeline</h3>
+              <span class="tag">Correlated</span>
+            </div>
+            <div class="card-body timeline">
+              <div class="event">
+                <div class="event-time">10:21:04</div>
+                <div class="event-rail"><div class="event-dot"></div></div>
+                <div>
+                  <p class="event-title">Request received</p>
+                  <p class="event-copy">Single Security objective with an explicit review output.</p>
+                </div>
+              </div>
+              <div class="event">
+                <div class="event-time">10:21:07</div>
+                <div class="event-rail"><div class="event-dot"></div></div>
+                <div>
+                  <p class="event-title">Route prepared</p>
+                  <p class="event-copy">Security Reviewer selected; Model A resolved by Copilot.</p>
+                </div>
+              </div>
+              <div class="event">
+                <div class="event-time">10:21:20</div>
+                <div class="event-rail"><div class="event-dot"></div></div>
+                <div>
+                  <p class="event-title">Plan accepted</p>
+                  <p class="event-copy">Preflight found one domain, one deliverable, and no side effects.</p>
+                </div>
+              </div>
+              <div class="event">
+                <div class="event-time">10:21:27</div>
+                <div class="event-rail"><div class="event-dot"></div></div>
+                <div>
+                  <p class="event-title">Review running</p>
+                  <p class="event-copy">Copilot reports active execution with read-only tools.</p>
+                </div>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <section role="tabpanel" aria-labelledby="tab-diagnostics" id="diagnostics" hidden>
+          <details open>
+            <summary>Effective route policy</summary>
+            <div class="detail-body">
+              domain: Security<br>
+              role: Reader<br>
+              selectedAgent: Security Reviewer<br>
+              requestedModel: Model A<br>
+              resolvedModel: Model A<br>
+              fallbackUsed: false
+            </div>
+          </details>
+          <details>
+            <summary>Skill integrity</summary>
+            <div class="detail-body">
+              skill: threat-modeling<br>
+              source: agent-plugin<br>
+              digest: sha256:7f3a…91c2<br>
+              policy: eligible<br>
+              runtimeAvailable: true
+            </div>
+          </details>
+          <details>
+            <summary>Judge evidence</summary>
+            <div class="detail-body">
+              preflight: APPROVED<br>
+              objective: 4<br>
+              constraints: 4<br>
+              verifiability: 4<br>
+              completeness: 3<br>
+              unresolvedRisk: 0
+            </div>
+          </details>
+        </section>
+      </div>
+    </section>
+
+    <footer class="footer">
+      <span><strong>Green light.</strong> Aro is observing the specialist; no approval is currently required.</span>
+      <span>Mission ID · AR-2048</span>
+    </footer>
+  </main>
+
+  <script>
+    const tabs = [...document.querySelectorAll("[data-tab]")];
+    const panels = tabs.map((tab) => document.getElementById(tab.dataset.tab));
+
+    function selectTab(name) {
+      tabs.forEach((tab) => {
+        const selected = tab.dataset.tab === name;
+        tab.setAttribute("aria-selected", String(selected));
+        tab.tabIndex = selected ? 0 : -1;
+      });
+
+      panels.forEach((panel) => {
+        panel.hidden = panel.id !== name;
+      });
+    }
+
+    tabs.forEach((tab) => {
+      tab.addEventListener("click", () => selectTab(tab.dataset.tab));
+    });
+
+    document.querySelectorAll("[data-tab-target]").forEach((button) => {
+      button.addEventListener("click", () => selectTab(button.dataset.tabTarget));
+    });
+
+    document.getElementById("pauseButton").addEventListener("click", (event) => {
+      const paused = event.currentTarget.dataset.paused === "true";
+      event.currentTarget.dataset.paused = String(!paused);
+      event.currentTarget.textContent = paused ? "Pause" : "Resume";
+      document.querySelector(".footer strong").textContent = paused
+        ? "Green light."
+        : "Mission paused.";
+    });
+
+    selectTab("overview");
+  </script>
+</body>
+</html>
